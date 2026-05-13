@@ -14,12 +14,16 @@ const pool = process.env.DATABASE_URL
       password: process.env.DB_PASSWORD,
     })
 
+pool.on('connect', (client) => {
+  client.query('SET search_path TO public')
+})
+
 pool.connect((err, client, release) => {
   if (err) {
     console.error('Database connection FAILED:', err.message)
   } else {
     release()
-    console.log(`Database connected: ${process.env.DB_NAME} ✅`)
+    console.log('Database connected ✅')
   }
 })
 
