@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Technical Manual — Mimosa Mining</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ── Sidebar nav ── */
+    .nav-section { color:#475569; font-size:9px; text-transform:uppercase; font-weight:700; padding:12px 14px 4px; letter-spacing:.08em; }
+    .nav-item { cursor:pointer; padding:7px 14px; border-radius:6px; font-size:11px; color:#94a3b8; display:flex; align-items:center; gap:7px; transition:background 0.15s; }
+    .nav-item:hover { background:#334155; color:#e2e8f0; }
+    .nav-item.active { background:#0f4c2a; color:#4ade80; font-weight:600; }
+
+    /* ── Content ── */
+    .section-block { margin-bottom:52px; scroll-margin-top:80px; }
+    .content-area h2 { color:#4ade80; font-size:19px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid #1e3a2a; }
+    .content-area h3 { color:#86efac; font-size:12px; font-weight:700; margin:22px 0 8px; text-transform:uppercase; letter-spacing:.06em; }
+    .content-area h4 { color:#cbd5e1; font-size:13px; font-weight:600; margin:14px 0 6px; }
+    .content-area p  { color:#94a3b8; font-size:12.5px; line-height:1.8; margin:0 0 10px; }
+    .content-area ul,
+    .content-area ol { color:#94a3b8; font-size:12.5px; line-height:1.9; margin:0 0 10px; padding-left:22px; }
+    .content-area li { margin-bottom:2px; }
+    .content-area strong { color:#e2e8f0; }
+
+    /* ── Code blocks ── */
+    pre { background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:14px 16px; overflow-x:auto; margin:10px 0 16px; }
+    pre code { color:#86efac; font-size:11.5px; line-height:1.7; font-family:'Courier New',monospace; white-space:pre; }
+    .inline-code { background:#0f172a; color:#86efac; border:1px solid #1e293b; padding:1px 7px; border-radius:4px; font-size:11px; font-family:'Courier New',monospace; }
+
+    /* ── Callout boxes ── */
+    .note  { background:#0c2a1a; border-left:3px solid #22c55e; border-radius:0 8px 8px 0; padding:10px 14px; margin:10px 0; }
+    .note p { margin:0; color:#86efac; font-size:12px; line-height:1.65; }
+    .warn  { background:#1c1208; border-left:3px solid #f59e0b; border-radius:0 8px 8px 0; padding:10px 14px; margin:10px 0; }
+    .warn p { margin:0; color:#fcd34d; font-size:12px; line-height:1.65; }
+    .info  { background:#0c1a2e; border-left:3px solid #3b82f6; border-radius:0 8px 8px 0; padding:10px 14px; margin:10px 0; }
+    .info p { margin:0; color:#93c5fd; font-size:12px; line-height:1.65; }
+
+    /* ── Tables ── */
+    .tech-table { width:100%; border-collapse:collapse; font-size:12px; margin:10px 0 16px; }
+    .tech-table th { background:#0c2a1a; color:#4ade80; padding:8px 12px; text-align:left; font-weight:600; border-bottom:1px solid #1e3a2a; }
+    .tech-table td { color:#94a3b8; padding:7px 12px; border-bottom:1px solid #1a2535; vertical-align:top; }
+    .tech-table tr:hover td { background:#1a2535; }
+    .tech-table td strong { color:#e2e8f0; }
+
+    /* ── File path chip ── */
+    .file-chip { display:inline-block; background:#1e293b; border:1px solid #334155; color:#93c5fd; padding:1px 8px; border-radius:4px; font-size:10.5px; font-family:'Courier New',monospace; margin:1px 2px; }
+
+    /* ── Diagram box ── */
+    .diagram { background:#0a0f1a; border:1px solid #1e293b; border-radius:8px; padding:16px 20px; margin:10px 0 16px; font-family:'Courier New',monospace; font-size:11.5px; color:#64748b; line-height:1.75; overflow-x:auto; }
+    .diagram .hl { color:#4ade80; }
+    .diagram .dim { color:#334155; }
+
+    /* ── Method badge ── */
+    .method { display:inline-block; padding:1px 8px; border-radius:4px; font-size:10px; font-weight:700; font-family:'Courier New',monospace; margin-right:6px; }
+    .get  { background:#065f46; color:#6ee7b7; }
+    .post { background:#1e3a8a; color:#93c5fd; }
+    .put  { background:#78350f; color:#fcd34d; }
+
+    /* ── Print styles ── */
+    @media print {
+      body { background:white !important; color:black !important; font-family:Arial,sans-serif; }
+      #sidebar, #topbar { display:none !important; }
+      #mainContent { margin:0 !important; padding:20px !important; }
+      .content-area h2 { color:#14532d !important; border-bottom:2px solid #14532d !important; font-size:15px; page-break-after:avoid; }
+      .content-area h3 { color:#166534 !important; font-size:11px; }
+      .content-area h4 { color:#1e293b !important; }
+      .content-area p, .content-area ul, .content-area ol { color:black !important; font-size:11px; }
+      pre { background:#f8fafc !important; border:1px solid #e2e8f0 !important; }
+      pre code { color:#166534 !important; }
+      .inline-code { background:#f1f5f9 !important; color:#166534 !important; border:1px solid #e2e8f0 !important; }
+      .note  { background:#f0fdf4 !important; border-left:3px solid #22c55e !important; }
+      .note p  { color:#166534 !important; }
+      .warn  { background:#fffbeb !important; border-left:3px solid #f59e0b !important; }
+      .warn p  { color:#92400e !important; }
+      .info  { background:#eff6ff !important; border-left:3px solid #3b82f6 !important; }
+      .info p  { color:#1e40af !important; }
+      .tech-table th { background:#dcfce7 !important; color:#14532d !important; }
+      .tech-table td { color:black !important; }
+      .diagram { background:#f8fafc !important; border:1px solid #e2e8f0 !important; color:#374151 !important; }
+      .diagram .hl { color:#166534 !important; }
+      .file-chip { background:#f1f5f9 !important; color:#1e40af !important; border:1px solid #e2e8f0 !important; }
+      .method { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .section-block { page-break-inside:avoid; margin-bottom:24px; }
+      #printTitle { display:block !important; }
+    }
+    #printTitle { display:none; font-size:22px; font-weight:bold; color:#14532d; margin-bottom:4px; }
+  </style>
+</head>
+<body style="margin:0;padding:0;display:flex;flex-direction:column;height:100vh;overflow:hidden;background:#0a0f1a;font-family:sans-serif;">
+
+  <!-- Top Bar -->
+  <div id="topbar" style="background:#0f172a;border-bottom:1px solid #1e3a2a;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:52px;flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <h1 style="color:#4ade80;font-weight:bold;font-size:16px;margin:0;">⛏ MIMOSA MINING</h1>
+      <span style="color:#1e3a2a;">|</span>
+      <span style="color:#64748b;font-size:13px;">Technical Manual</span>
+      <span style="background:#0c2a1a;color:#4ade80;font-size:9px;padding:2px 8px;border-radius:4px;font-weight:700;border:1px solid #1e3a2a;">DEV DOCS</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a href="dashboard.html" style="background:#1e293b;color:#94a3b8;padding:5px 14px;border-radius:6px;font-size:12px;text-decoration:none;">← Dashboard</a>
+      <a href="user_manual.html" style="background:#1d4ed8;color:white;padding:5px 14px;border-radius:6px;font-size:12px;text-decoration:none;">📖 User Manual</a>
+      <button onclick="downloadPDF()" style="background:#4ade80;color:#0a0f1a;padding:5px 16px;border-radius:6px;border:none;font-size:12px;font-weight:bold;cursor:pointer;">⬇ Download PDF</button>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div style="flex:1;display:flex;overflow:hidden;">
+
+    <!-- Sidebar -->
+    <div id="sidebar" style="width:230px;background:#0f172a;border-right:1px solid #1e3a2a;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;">
+      <div style="padding:10px 8px 8px;">
+
+        <div class="nav-section">Overview</div>
+        <div class="nav-item active" onclick="navTo('arch')">🏗 System Architecture</div>
+        <div class="nav-item" onclick="navTo('stack')">🧰 Tech Stack</div>
+        <div class="nav-item" onclick="navTo('folder')">📁 Folder Structure</div>
+
+        <div class="nav-section">Database</div>
+        <div class="nav-item" onclick="navTo('schema')">🗄 Schema Design</div>
+        <div class="nav-item" onclick="navTo('migrations')">🔄 Data Migration</div>
+        <div class="nav-item" onclick="navTo('views')">👁 Views & Constraints</div>
+
+        <div class="nav-section">Backend</div>
+        <div class="nav-item" onclick="navTo('server')">⚙ Server Setup</div>
+        <div class="nav-item" onclick="navTo('auth')">🔐 Auth System</div>
+        <div class="nav-item" onclick="navTo('rbac')">🛡 Role-Based Access</div>
+        <div class="nav-item" onclick="navTo('api')">🔌 API Reference</div>
+
+        <div class="nav-section">Frontend</div>
+        <div class="nav-item" onclick="navTo('pages')">📄 Page Architecture</div>
+        <div class="nav-item" onclick="navTo('canvas')">🗺 Canvas Map Engine</div>
+        <div class="nav-item" onclick="navTo('tables')">📊 Data Tables & CRUD</div>
+
+        <div class="nav-section">Data & ML</div>
+        <div class="nav-item" onclick="navTo('geospatial')">📍 Geospatial Data</div>
+        <div class="nav-item" onclick="navTo('ml')">🤖 ML Pipeline</div>
+
+        <div class="nav-section">Operations</div>
+        <div class="nav-item" onclick="navTo('setup')">🚀 Setup & Deployment</div>
+        <div class="nav-item" onclick="navTo('scripts')">🔧 Utility Scripts</div>
+        <div class="nav-item" onclick="navTo('security')">🔒 Security Notes</div>
+        <div class="nav-item" onclick="navTo('extend')">📐 Extending the System</div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div id="mainContent" style="flex:1;overflow-y:auto;padding:32px 44px 48px;">
+      <div class="content-area">
+
+        <div id="printTitle">
+          ⛏ MIMOSA MINING — Technical Manual<br/>
+          <span style="font-size:13px;color:#555;font-weight:normal;">Developer Documentation · Geospatial Database System · v1.0 · 2026</span>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- ARCHITECTURE                             -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="arch">
+          <h2>🏗 System Architecture</h2>
+          <p>The Mimosa Mining Geospatial Database is a <strong>three-tier web application</strong>: a browser-based frontend, a Node.js/Express REST API, and a PostgreSQL database with PostGIS. There is no bundler or build step — the frontend is plain HTML/CSS/JS served directly from the filesystem or a static file server.</p>
+
+          <div class="diagram">
+<span class="hl">┌─────────────────────────────────────────────────────────────┐</span>
+<span class="hl">│                        BROWSER (Client)                      │</span>
+<span class="hl">│   landing.html  login.html  dashboard.html  map.html         │</span>
+<span class="hl">│   HTML5 Canvas · Tailwind CSS · Vanilla JS · localStorage    │</span>
+<span class="hl">└──────────────────────────┬──────────────────────────────────-┘</span>
+                           <span class="hl">│  HTTP/JSON  (Authorization: JWT)</span>
+<span class="hl">┌──────────────────────────▼──────────────────────────────────-┐</span>
+<span class="hl">│                  EXPRESS API  (Node.js :3000)                 │</span>
+<span class="hl">│   /api/auth  ──  authController.js                           │</span>
+<span class="hl">│   /api/data  ──  dataController.js                           │</span>
+<span class="hl">│   authMiddleware.js  (JWT verify + role guard)               │</span>
+<span class="hl">└──────────────────────────┬──────────────────────────────────-┘</span>
+                           <span class="hl">│  pg Pool  (TCP :5432)</span>
+<span class="hl">┌──────────────────────────▼──────────────────────────────────-┐</span>
+<span class="hl">│            PostgreSQL + PostGIS  (staline_final_db)          │</span>
+<span class="hl">│   app_user · section · borehole · pillar · v_pillar_full     │</span>
+<span class="hl">└─────────────────────────────────────────────────────────────-┘</span></div>
+
+          <h3>Key Design Decisions</h3>
+          <table class="tech-table">
+            <thead><tr><th>Decision</th><th>Rationale</th></tr></thead>
+            <tbody>
+              <tr><td><strong>No frontend framework</strong></td><td>Avoids a build pipeline and toolchain dependency. The map and table logic is self-contained in the HTML files, making the app deployable by opening a file.</td></tr>
+              <tr><td><strong>HTML5 Canvas for the map</strong></td><td>Pillar geometries are simple polygons that can be rendered efficiently with the 2D Canvas API. Avoids a third-party mapping library (Leaflet/Mapbox) and CDN dependency.</td></tr>
+              <tr><td><strong>JWT in localStorage</strong></td><td>Simple stateless auth. Acceptable for an internal tool on a trusted network. For public internet deployment, HttpOnly cookies would be safer.</td></tr>
+              <tr><td><strong>Role filtering server-side</strong></td><td>The controller strips disallowed columns before building the UPDATE query. Client-side role checks are UI-only and cannot be relied on for security.</td></tr>
+              <tr><td><strong>PostGIS geometry column</strong></td><td>Stores polygon footprints as <span class="inline-code">geometry(Polygon,4326)</span> enabling spatial queries, area calculation, and future GIS integration.</td></tr>
+              <tr><td><strong>Generated <span class="inline-code">area</span> column</strong></td><td>Computed automatically by PostGIS from the polygon geometry. Cannot be manually set, preventing inconsistency between geometry and area.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- TECH STACK                               -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="stack">
+          <h2>🧰 Tech Stack</h2>
+          <table class="tech-table">
+            <thead><tr><th>Layer</th><th>Technology</th><th>Version</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Runtime</td><td><strong>Node.js</strong></td><td>LTS</td><td>Server-side JavaScript runtime</td></tr>
+              <tr><td>API Framework</td><td><strong>Express.js</strong></td><td>5.2.1</td><td>HTTP routing and middleware</td></tr>
+              <tr><td>Database</td><td><strong>PostgreSQL + PostGIS</strong></td><td>13+</td><td>Relational + spatial data storage</td></tr>
+              <tr><td>DB Client</td><td><strong>pg (node-postgres)</strong></td><td>8.20.0</td><td>Connection pooling and parameterized queries</td></tr>
+              <tr><td>Auth tokens</td><td><strong>jsonwebtoken</strong></td><td>9.0.3</td><td>JWT signing and verification</td></tr>
+              <tr><td>Password hashing</td><td><strong>bcrypt</strong></td><td>6.0.0</td><td>Salted password hashing (10 rounds)</td></tr>
+              <tr><td>Environment</td><td><strong>dotenv</strong></td><td>17.4.2</td><td>Load .env variables into process.env</td></tr>
+              <tr><td>CORS</td><td><strong>cors</strong></td><td>2.8.6</td><td>Cross-Origin Resource Sharing headers</td></tr>
+              <tr><td>PDF (backend)</td><td><strong>pdfkit</strong></td><td>0.18.0</td><td>Installed, available for future PDF reports</td></tr>
+              <tr><td>Dev reload</td><td><strong>nodemon</strong></td><td>3.1.14</td><td>Auto-restart server on file changes</td></tr>
+              <tr><td>Frontend CSS</td><td><strong>Tailwind CSS</strong></td><td>CDN</td><td>Utility-first styling (no build step)</td></tr>
+              <tr><td>Map rendering</td><td><strong>HTML5 Canvas 2D</strong></td><td>Native</td><td>Polygon drawing and interaction</td></tr>
+              <tr><td>Geospatial format</td><td><strong>GeoJSON</strong></td><td>RFC 7946</td><td>Pillar geometries and boundary polygon</td></tr>
+              <tr><td>ML / Analysis</td><td><strong>Python 3 + scikit-learn</strong></td><td>—</td><td>K-Means clustering, PCA, StandardScaler</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- FOLDER STRUCTURE                         -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="folder">
+          <h2>📁 Folder Structure</h2>
+<pre><code>database_final/
+├── backend/
+│   ├── .env                    ← DB credentials, JWT secret, port
+│   ├── package.json
+│   ├── db.js                   ← pg.Pool singleton
+│   ├── server.js               ← Express app, route mounting
+│   ├── import.js               ← One-time migration script
+│   ├── convert.py              ← Shapefile → GeoJSON utility
+│   ├── run_kmeans.py           ← Placeholder (not implemented)
+│   ├── routes/
+│   │   ├── auth.js             ← POST /register  POST /login
+│   │   └── data.js             ← GET/PUT pillars, sections, boreholes
+│   ├── controllers/
+│   │   ├── authController.js   ← register(), login()
+│   │   └── dataController.js   ← getPillars(), updatePillar(), ...
+│   └── middleware/
+│       └── authMiddleware.js   ← verifyToken(), allowRoles()
+│
+├── frontend/
+│   ├── pages/
+│   │   ├── landing.html        ← Role selector
+│   │   ├── login.html          ← Auth form
+│   │   ├── register.html       ← Account creation
+│   │   ├── dashboard.html      ← Map + tables workspace
+│   │   ├── map.html            ← Standalone map view
+│   │   ├── user_manual.html    ← End-user manual
+│   │   └── technical_manual.html ← This document
+│   ├── js/main.js              ← Placeholder
+│   ├── css/style.css           ← Placeholder
+│   └── data/
+│       ├── pillars.geojson     ← 196 pillar polygons
+│       └── boundary.geojson   ← Mine extent polygon
+│
+└── (ML outputs)
+    ├── pillar_classification_results.csv
+    ├── cluster_centroids.csv
+    ├── model_comparison.csv
+    ├── pillar_kmeans_model.pkl
+    ├── pillar_pca.pkl
+    └── pillar_scaler.pkl</code></pre>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- SCHEMA DESIGN                            -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="schema">
+          <h2>🗄 Database Schema Design</h2>
+          <p>Database: <span class="inline-code">staline_final_db</span>. PostGIS must be enabled: <span class="inline-code">CREATE EXTENSION IF NOT EXISTS postgis;</span></p>
+
+          <h3>app_user</h3>
+<pre><code>CREATE TABLE app_user (
+  user_id       SERIAL PRIMARY KEY,
+  username      VARCHAR(50)  UNIQUE NOT NULL,
+  email         VARCHAR(100) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  full_name     VARCHAR(100),
+  role          VARCHAR(20) CHECK (role IN ('surveyor','geologist','miner','admin')),
+  is_active     BOOLEAN DEFAULT TRUE,
+  last_login    TIMESTAMP
+);</code></pre>
+
+          <h3>section</h3>
+<pre><code>CREATE TABLE section (
+  section_id   INTEGER PRIMARY KEY,
+  section_name VARCHAR(100),
+  stratum      VARCHAR(100)
+);
+-- Populated via populate_sections.js:
+-- (1, 'North 5', 'North Bottom')
+-- (2, 'South 5', 'South Bottom')</code></pre>
+
+          <h3>borehole</h3>
+<pre><code>CREATE TABLE borehole (
+  borehole_id   INTEGER PRIMARY KEY,
+  borehole_name VARCHAR(100),
+  easting       NUMERIC,
+  northing      NUMERIC,
+  elevation     NUMERIC,
+  depth_drilled NUMERIC,
+  geom          geometry(Point, 4326)
+);</code></pre>
+
+          <h3>pillar (primary table)</h3>
+<pre><code>CREATE TABLE pillar (
+  -- Identity
+  pillar_id             INTEGER PRIMARY KEY,
+  easting               NUMERIC,
+  northing              NUMERIC,
+  elevation             NUMERIC,
+  geom                  geometry(Polygon, 4326),
+  area                  NUMERIC GENERATED ALWAYS AS
+                          (ST_Area(geom::geography)) STORED,
+
+  -- Survey domain  (surveyor editable)
+  pillar_width          NUMERIC,
+  pillar_length         NUMERIC,
+  pillar_height         NUMERIC,
+  pillar_depth          NUMERIC,
+  bord_width            NUMERIC,
+
+  -- Geological domain  (geologist editable)
+  lithology             VARCHAR(100),
+  borehole_id           INTEGER REFERENCES borehole(borehole_id),
+  rock_mass_strength    NUMERIC,
+  specific_gravity      NUMERIC,
+  mass_density          NUMERIC,
+  pillar_strength       NUMERIC,
+  average_pillar_stress NUMERIC,
+  cluster_label         INTEGER,
+  condition_class       VARCHAR(10)
+                          CHECK (condition_class IN ('Good','Fair','Poor')),
+
+  -- Geotechnical / mining domain  (miner editable)
+  ucs                   NUMERIC,
+  fos                   NUMERIC,
+  extraction_ratio      NUMERIC,
+
+  -- Audit
+  section_id            INTEGER REFERENCES section(section_id),
+  created_at            TIMESTAMP DEFAULT NOW(),
+  updated_at            TIMESTAMP DEFAULT NOW(),
+  updated_by            INTEGER REFERENCES app_user(user_id)
+);</code></pre>
+
+          <h3>Column Domain Grouping</h3>
+          <p>Columns are deliberately split by domain to enforce the role-based access control model in the application layer. Each group maps exactly to one role's editable column list in <span class="file-chip">dataController.js</span>.</p>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- DATA MIGRATION                           -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="migrations">
+          <h2>🔄 Data Migration</h2>
+          <p>Script: <span class="file-chip">backend/import.js</span>. This is a <strong>one-time migration</strong> from the legacy database (<span class="inline-code">Final_geospatial_db</span>) to the clean schema. It must not be re-run unless the target database is wiped first.</p>
+
+          <h3>Step 1 — Migrate Boreholes</h3>
+<pre><code>// Deduplicate with DISTINCT ON, map old column names, build PostGIS point
+INSERT INTO borehole (borehole_id, borehole_name, easting, northing,
+                      elevation, depth_drilled, geom)
+SELECT DISTINCT ON (Borehole_id)
+  Borehole_id,
+  Borehole_name,
+  Easting,
+  Northing,
+  Elevation,
+  Depth_drilled,
+  ST_SetSRID(ST_MakePoint(Easting, Northing), 4326)
+FROM old_db.BOREHOLES
+ON CONFLICT DO NOTHING;</code></pre>
+
+          <h3>Step 2 — Migrate Pillars</h3>
+<pre><code>// JOIN four source tables on Pillar_id
+// Set condition_class = NULL (old data has no Good/Fair/Poor labels)
+// Null out borehole_id FK if it doesn't exist in new borehole table
+INSERT INTO pillar (pillar_id, easting, northing, elevation,
+  pillar_width, pillar_length, pillar_height, pillar_depth, bord_width,
+  lithology, borehole_id, rock_mass_strength, specific_gravity,
+  mass_density, pillar_strength, average_pillar_stress,
+  ucs, fos, extraction_ratio, cluster_label, condition_class)
+SELECT
+  s.Pillar_id, s.Easting, s.Northing, s.Elevation,
+  s.Pillar_width, s.Pillar_length, s.Pillar_height, s.Pillar_depth,
+  s.Bord_width,
+  g.Lithology,
+  CASE WHEN b.borehole_id IS NOT NULL THEN g.Borehole_id END,
+  g.Rock_mass_strength, g.Specific_gravity, g.Mass_density,
+  g.Pillar_strength, g.Average_pillar_stress,
+  gt.UCS, gt.FOS, gt.Extraction_ratio,
+  g.Cluster_label, NULL
+FROM old_db.Survey_pillar_measurements s
+LEFT JOIN old_db.Geological_table     g  ON s.Pillar_id = g.Pillar_id
+LEFT JOIN old_db.geotechnical_table   gt ON s.Pillar_id = gt.Pillar_id
+LEFT JOIN borehole                    b  ON b.borehole_id = g.Borehole_id;</code></pre>
+
+          <h3>Step 3 — Import Polygon Geometries</h3>
+<pre><code>// Load pillars.geojson, update each pillar's geom from its GeoJSON feature
+const geojson = JSON.parse(fs.readFileSync('../frontend/data/pillars.geojson'));
+for (const feature of geojson.features) {
+  const id   = feature.properties.Pillar_id;
+  const geom = JSON.stringify(feature.geometry);
+  await db.query(
+    'UPDATE pillar SET geom = ST_SetSRID(ST_GeomFromGeoJSON($1),4326) WHERE pillar_id=$2',
+    [geom, id]
+  );
+}</code></pre>
+
+          <h3>Step 4 — Assign Sections</h3>
+<pre><code>// populate_sections.js
+// Insert sections, then split pillars by northing midpoint
+const { rows } = await db.query('SELECT AVG(northing) AS mid FROM pillar');
+const mid = rows[0].mid;
+await db.query('UPDATE pillar SET section_id=1 WHERE northing >= $1', [mid]);
+await db.query('UPDATE pillar SET section_id=2 WHERE northing  < $1', [mid]);</code></pre>
+
+          <h3>Step 5 — Reset Sequences</h3>
+<pre><code>SELECT setval('pillar_pillar_id_seq',  (SELECT MAX(pillar_id)  FROM pillar));
+SELECT setval('borehole_borehole_id_seq', (SELECT MAX(borehole_id) FROM borehole));</code></pre>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- VIEWS & CONSTRAINTS                      -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="views">
+          <h2>👁 Views &amp; Constraints</h2>
+
+          <h3>v_pillar_full</h3>
+          <p>A denormalized read-view that joins <span class="inline-code">pillar</span>, <span class="inline-code">section</span>, <span class="inline-code">borehole</span>, and <span class="inline-code">app_user</span> to expose human-readable names alongside FK IDs. Used by <span class="inline-code">GET /api/data/pillars</span>.</p>
+<pre><code>CREATE OR REPLACE VIEW v_pillar_full AS
+SELECT
+  p.*,
+  s.section_name,
+  s.stratum,
+  b.borehole_name,
+  u.username AS updated_by_name
+FROM pillar p
+LEFT JOIN section   s ON p.section_id  = s.section_id
+LEFT JOIN borehole  b ON p.borehole_id = b.borehole_id
+LEFT JOIN app_user  u ON p.updated_by  = u.user_id;</code></pre>
+
+          <div class="note"><p><strong>Important:</strong> All writes go to the <span class="inline-code">pillar</span> table directly. The view is read-only. Never attempt an UPDATE on <span class="inline-code">v_pillar_full</span>.</p></div>
+
+          <h3>condition_class Constraint</h3>
+<pre><code>-- Enforced at DB level — app layer also validates, but DB is authoritative
+CHECK (condition_class IN ('Good', 'Fair', 'Poor'))</code></pre>
+
+          <h3>role Constraint</h3>
+<pre><code>CHECK (role IN ('surveyor', 'geologist', 'miner', 'admin'))</code></pre>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- SERVER SETUP                             -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="server">
+          <h2>⚙ Server Setup</h2>
+          <p>Entry point: <span class="file-chip">backend/server.js</span></p>
+<pre><code>const express = require('express');
+const cors    = require('cors');
+require('dotenv').config();
+
+const app = express();
+app.use(cors());                        // allow all origins (restrict in prod)
+app.use(express.json());                // parse JSON request bodies
+
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/data', require('./routes/data'));
+
+app.listen(process.env.PORT || 3000, () =>
+  console.log(`Server running on port ${process.env.PORT || 3000}`)
+);</code></pre>
+
+          <h3>Database Connection Pool</h3>
+          <p>File: <span class="file-chip">backend/db.js</span></p>
+<pre><code>const { Pool } = require('pg');
+require('dotenv').config();
+
+const pool = new Pool({
+  host:     process.env.DB_HOST,
+  port:     process.env.DB_PORT,
+  database: process.env.DB_NAME,
+  user:     process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+});
+
+module.exports = pool;</code></pre>
+          <p>The pool is imported by both controllers as <span class="inline-code">const db = require('../db');</span> and used with <span class="inline-code">db.query(sql, params)</span>.</p>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- AUTH SYSTEM                              -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="auth">
+          <h2>🔐 Auth System</h2>
+          <p>Files: <span class="file-chip">routes/auth.js</span> <span class="file-chip">controllers/authController.js</span></p>
+
+          <h3>Registration Flow</h3>
+<pre><code>// authController.js — register()
+exports.register = async (req, res) => {
+  const { username, full_name, email, password, role } = req.body;
+
+  // 1. Validate presence
+  if (!username || !full_name || !email || !password || !role)
+    return res.status(400).json({ error: 'All fields required' });
+
+  // 2. Check uniqueness
+  const existing = await db.query(
+    'SELECT user_id FROM app_user WHERE email=$1 OR username=$2',
+    [email, username]
+  );
+  if (existing.rows.length) return res.status(400).json({ error: 'Duplicate' });
+
+  // 3. Hash password (10 salt rounds)
+  const hash = await bcrypt.hash(password, 10);
+
+  // 4. Insert
+  await db.query(
+    'INSERT INTO app_user (username,full_name,email,password_hash,role) VALUES($1,$2,$3,$4,$5)',
+    [username, full_name, email, hash, role]
+  );
+  res.status(201).json({ message: 'Account created successfully' });
+};</code></pre>
+
+          <h3>Login Flow</h3>
+<pre><code>// authController.js — login()
+exports.login = async (req, res) => {
+  const { email, password, role } = req.body;
+
+  // 1. Look up user
+  const { rows } = await db.query(
+    'SELECT * FROM app_user WHERE email=$1', [email]
+  );
+  if (!rows.length) return res.status(400).json({ error: 'User not found' });
+  const user = rows[0];
+
+  // 2. Password check
+  const match = await bcrypt.compare(password, user.password_hash);
+  if (!match) return res.status(400).json({ error: 'Incorrect password' });
+
+  // 3. Role match
+  if (user.role !== role)
+    return res.status(400).json({ error: 'Role mismatch' });
+
+  // 4. Active check
+  if (!user.is_active)
+    return res.status(403).json({ error: 'Account inactive' });
+
+  // 5. Update last_login
+  await db.query('UPDATE app_user SET last_login=NOW() WHERE user_id=$1', [user.user_id]);
+
+  // 6. Sign JWT (8-hour expiry)
+  const token = jwt.sign(
+    { id: user.user_id, role: user.role, fullname: user.full_name },
+    process.env.JWT_SECRET,
+    { expiresIn: '8h' }
+  );
+  res.json({ token, user: { id: user.user_id, fullname: user.full_name,
+                             email: user.email, role: user.role } });
+};</code></pre>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- RBAC                                     -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="rbac">
+          <h2>🛡 Role-Based Access Control</h2>
+          <p>File: <span class="file-chip">middleware/authMiddleware.js</span></p>
+
+          <h3>JWT Middleware</h3>
+<pre><code>exports.verifyToken = (req, res, next) => {
+  const token = req.headers['authorization'];
+  if (!token) return res.status(401).json({ error: 'No token provided' });
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch {
+    res.status(401).json({ error: 'Invalid or expired token' });
+  }
+};</code></pre>
+
+          <h3>Role Guard</h3>
+<pre><code>exports.allowRoles = (...roles) => (req, res, next) => {
+  if (!roles.includes(req.user.role))
+    return res.status(403).json({ error: 'Forbidden' });
+  next();
+};</code></pre>
+
+          <h3>Column-Level RBAC in updatePillar()</h3>
+          <p>The most critical RBAC implementation is in <span class="file-chip">dataController.js</span>. It enforces which columns each role may update, server-side:</p>
+<pre><code>const ALLOWED_COLS = {
+  surveyor:  ['easting','northing','elevation','pillar_width','pillar_length',
+              'pillar_height','pillar_depth','bord_width'],
+  geologist: ['lithology','borehole_id','rock_mass_strength','specific_gravity',
+              'mass_density','pillar_strength','average_pillar_stress',
+              'cluster_label','condition_class'],
+  miner:     ['ucs','fos','extraction_ratio'],
+};
+ALLOWED_COLS.admin = [
+  ...ALLOWED_COLS.surveyor,
+  ...ALLOWED_COLS.geologist,
+  ...ALLOWED_COLS.miner,
+];
+
+exports.updatePillar = async (req, res) => {
+  const { id } = req.params;
+  const allowed  = ALLOWED_COLS[req.user.role] || [];
+  const updates  = Object.keys(req.body).filter(k => allowed.includes(k));
+
+  if (!updates.length)
+    return res.status(400).json({ error: 'No editable fields for this role' });
+
+  // Build parameterized query dynamically
+  const setClauses = updates.map((col, i) => `${col} = $${i + 1}`);
+  setClauses.push(`updated_at = NOW()`, `updated_by = $${updates.length + 1}`);
+  const values = [...updates.map(k => req.body[k]), req.user.id, id];
+
+  await db.query(
+    `UPDATE pillar SET ${setClauses.join(', ')} WHERE pillar_id = $${values.length}`,
+    values
+  );
+  res.json({ message: 'Pillar updated successfully' });
+};</code></pre>
+          <div class="warn"><p><strong>Security note:</strong> Column names are filtered against the <span class="inline-code">ALLOWED_COLS</span> allowlist before being interpolated into the SQL string. This prevents SQL injection via column names while still allowing a dynamic UPDATE.</p></div>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- API REFERENCE                            -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="api">
+          <h2>🔌 API Reference</h2>
+          <p>Base URL: <span class="inline-code">http://localhost:3000/api</span></p>
+
+          <h3>Authentication</h3>
+          <table class="tech-table">
+            <thead><tr><th>Method + Path</th><th>Auth</th><th>Body</th><th>Response</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="method post">POST</span><span class="inline-code">/auth/register</span></td>
+                <td>None</td>
+                <td><span class="inline-code">username, full_name, email, password, role</span></td>
+                <td>201 <span class="inline-code">{ message }</span></td>
+              </tr>
+              <tr>
+                <td><span class="method post">POST</span><span class="inline-code">/auth/login</span></td>
+                <td>None</td>
+                <td><span class="inline-code">email, password, role</span></td>
+                <td>200 <span class="inline-code">{ token, user }</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Data (all require <span class="inline-code">Authorization: &lt;JWT&gt;</span> header)</h3>
+          <table class="tech-table">
+            <thead><tr><th>Method + Path</th><th>Description</th><th>Response</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="method get">GET</span><span class="inline-code">/data/pillars</span></td>
+                <td>All pillars from <span class="inline-code">v_pillar_full</span></td>
+                <td>Array of pillar objects</td>
+              </tr>
+              <tr>
+                <td><span class="method get">GET</span><span class="inline-code">/data/sections</span></td>
+                <td>All rows from <span class="inline-code">section</span></td>
+                <td>Array of section objects</td>
+              </tr>
+              <tr>
+                <td><span class="method get">GET</span><span class="inline-code">/data/boreholes</span></td>
+                <td>All rows from <span class="inline-code">borehole</span></td>
+                <td>Array of borehole objects</td>
+              </tr>
+              <tr>
+                <td><span class="method put">PUT</span><span class="inline-code">/data/pillars/:id</span></td>
+                <td>Update pillar fields (role-filtered)</td>
+                <td>200 <span class="inline-code">{ message }</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Error Codes</h3>
+          <table class="tech-table">
+            <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>400</td><td>Bad request — missing fields, duplicate, role mismatch, no editable columns</td></tr>
+              <tr><td>401</td><td>No token or invalid/expired JWT</td></tr>
+              <tr><td>403</td><td>Account inactive or insufficient role for endpoint</td></tr>
+              <tr><td>500</td><td>Unexpected server or database error</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- PAGE ARCHITECTURE                        -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="pages">
+          <h2>📄 Frontend Page Architecture</h2>
+          <p>All pages are plain HTML files in <span class="file-chip">frontend/pages/</span>. JavaScript is inline. There is no module bundler.</p>
+
+          <h3>Auth Guard Pattern</h3>
+          <p>Every protected page (dashboard, map) begins with this guard:</p>
+<pre><code>const token = localStorage.getItem('token');
+const user  = JSON.parse(localStorage.getItem('user') || 'null');
+if (!token || !user) { window.location.href = 'landing.html'; }</code></pre>
+
+          <h3>Role Badge Rendering</h3>
+<pre><code>const ROLE_COLORS = {
+  surveyor:  { bg:'#0369a1', text:'#e0f2fe' },
+  geologist: { bg:'#15803d', text:'#dcfce7' },
+  miner:     { bg:'#92400e', text:'#fef3c7' },
+  admin:     { bg:'#7c3aed', text:'#ede9fe' },
+};
+const { bg, text } = ROLE_COLORS[user.role] || ROLE_COLORS.admin;
+badge.style.background = bg;
+badge.style.color = text;
+badge.textContent = user.role;</code></pre>
+
+          <h3>API Call Pattern (all pages)</h3>
+<pre><code>const res = await fetch('http://localhost:3000/api/data/pillars', {
+  headers: { 'authorization': localStorage.getItem('token') }
+});
+if (res.status === 401) { logout(); return; }
+const pillars = await res.json();</code></pre>
+
+          <h3>Logout</h3>
+<pre><code>function logout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  localStorage.removeItem('selectedRole');
+  window.location.href = 'landing.html';
+}</code></pre>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- CANVAS MAP ENGINE                        -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="canvas">
+          <h2>🗺 Canvas Map Engine</h2>
+          <p>The interactive map is drawn entirely with the <strong>HTML5 Canvas 2D API</strong>. No mapping library is used. The implementation lives inline in <span class="file-chip">dashboard.html</span> and <span class="file-chip">map.html</span>.</p>
+
+          <h3>Coordinate Transform</h3>
+          <p>GeoJSON coordinates are in the mine's local grid (projected as EPSG:4326 values). They must be converted to canvas pixel space:</p>
+<pre><code>// World → Screen transform
+function toScreen(lng, lat) {
+  return [
+    (lng - offsetX) * scale + panX + canvas.width  / 2,
+    (lat - offsetY) * scale + panY + canvas.height / 2,  // Note: Y NOT flipped
+  ];
+}
+// offsetX/offsetY = bounding-box centroid of all features
+// scale           = zoom level (mouse wheel changes this)
+// panX/panY       = drag offset</code></pre>
+
+          <h3>Render Loop</h3>
+<pre><code>function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawGrid();         // background grid lines
+  drawBoundary();     // mine boundary polygon (blue outline)
+  drawPillars();      // all pillar polygons (fill + stroke)
+  drawTooltip();      // hover label
+}
+
+function drawPillars() {
+  for (const f of features) {
+    const coords = f.geometry.coordinates[0];
+    ctx.beginPath();
+    coords.forEach(([x, y], i) => {
+      const [sx, sy] = toScreen(x, y);
+      i === 0 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy);
+    });
+    ctx.closePath();
+    ctx.fillStyle   = getFillColor(f);   // grey / orange / condition color
+    ctx.strokeStyle = getStrokeColor(f);
+    ctx.fill();
+    ctx.stroke();
+  }
+}</code></pre>
+
+          <h3>Color Logic</h3>
+<pre><code>function getFillColor(feature) {
+  const id = feature.properties.Pillar_id;
+  if (analysisMode) {
+    const p = pillarDataMap[id];  // from API response
+    if (p?.condition_class === 'Good') return '#22c55e';
+    if (p?.condition_class === 'Fair') return '#f97316';
+    if (p?.condition_class === 'Poor') return '#ef4444';
+  }
+  if (selectedIds.has(id)) return '#f97316';   // selected
+  if (hoveredId === id)    return '#fb923c';   // hover
+  return '#22d3ee';                            // default
+}</code></pre>
+
+          <h3>Interaction Events</h3>
+<pre><code>canvas.addEventListener('wheel',     onZoom);
+canvas.addEventListener('mousedown', onDragStart);
+canvas.addEventListener('mousemove', onMove);    // hover + drag
+canvas.addEventListener('mouseup',   onDragEnd);
+canvas.addEventListener('click',     onSelect);  // hit-test all polygons</code></pre>
+
+          <h3>Hit Testing (click → pillar)</h3>
+<pre><code>function hitTest(mouseX, mouseY) {
+  for (const f of features) {
+    const coords = f.geometry.coordinates[0];
+    ctx.beginPath();
+    coords.forEach(([x, y], i) => {
+      const [sx, sy] = toScreen(x, y);
+      i === 0 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy);
+    });
+    ctx.closePath();
+    if (ctx.isPointInPath(mouseX, mouseY)) return f.properties.Pillar_id;
+  }
+  return null;
+}</code></pre>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- DATA TABLES & CRUD                       -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="tables">
+          <h2>📊 Data Tables &amp; CRUD</h2>
+
+          <h3>Column Visibility</h3>
+<pre><code>// Columns never shown in the table (system / geometry fields)
+const HIDDEN = new Set(['geom','created_at','updated_at','updated_by',
+                        'section_id','borehole_id','updated_by_name']);
+
+// Columns shown first (in order)
+const PRIORITY = ['pillar_id','pillar_width','pillar_length','pillar_height',
+                  'pillar_depth','bord_width','easting','northing','elevation',
+                  'area','ucs','fos','extraction_ratio','condition_class'];</code></pre>
+
+          <h3>Table Render</h3>
+<pre><code>function renderTable(data) {
+  const cols = Object.keys(data[0])
+    .filter(c => !HIDDEN.has(c))
+    .sort((a, b) => {
+      const ia = PRIORITY.indexOf(a), ib = PRIORITY.indexOf(b);
+      if (ia === -1 && ib === -1) return a.localeCompare(b);
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
+  // Build thead + tbody ...
+}</code></pre>
+
+          <h3>Edit Modal — Role-Filtered Fields</h3>
+<pre><code>// Role-to-editable-columns map (mirrors server ALLOWED_COLS)
+const EDITABLE = {
+  surveyor:  ['easting','northing','elevation','pillar_width','pillar_length',
+              'pillar_height','pillar_depth','bord_width'],
+  geologist: ['lithology','borehole_id','rock_mass_strength','specific_gravity',
+              'mass_density','pillar_strength','average_pillar_stress',
+              'cluster_label','condition_class'],
+  miner:     ['ucs','fos','extraction_ratio'],
+};
+EDITABLE.admin = [...EDITABLE.surveyor,...EDITABLE.geologist,...EDITABLE.miner];
+
+function openEditModal(row) {
+  const editableCols = EDITABLE[user.role] || [];
+  // Only render inputs for columns in editableCols
+  editableCols.forEach(col => {
+    const input = document.createElement('input');
+    input.value = row[col] ?? '';
+    // append to modal form ...
+  });
+}</code></pre>
+
+          <h3>CSV Export</h3>
+<pre><code>function exportCSV() {
+  const visibleRows = getFilteredRows();
+  const cols = getVisibleColumns();
+  const lines = [
+    cols.join(','),
+    ...visibleRows.map(r => cols.map(c => JSON.stringify(r[c] ?? '')).join(','))
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pillars.csv';
+  a.click();
+}</code></pre>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- GEOSPATIAL DATA                          -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="geospatial">
+          <h2>📍 Geospatial Data</h2>
+
+          <h3>pillars.geojson Structure</h3>
+<pre><code>{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "Pillar_id": "3E311A",
+        "Area_sm": 39.4,
+        "Length": 8.131,
+        "Elevation": 911.19,
+        "Section": "South 5"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[x1,y1],[x2,y2],[x3,y3],...,[x1,y1]]]
+      }
+    }
+  ]
+}</code></pre>
+
+          <h3>Coordinate System</h3>
+          <p>Coordinates are stored in <strong>EPSG:4326</strong> (WGS84 Longitude/Latitude), but the values are actually local mine grid coordinates (easting/northing) cast into the 4326 SRID. This works for relative rendering but would require a proper projection (e.g., UTM Zone 35S) for accurate area calculation or integration with external GIS tools.</p>
+
+          <h3>Importing a New GeoJSON</h3>
+          <p>To replace <span class="file-chip">pillars.geojson</span> with updated survey data, the new file must follow the same structure with matching <span class="inline-code">Pillar_id</span> values. Re-run the geometry import step from <span class="inline-code">import.js</span> (Step 3 only) to update the database.</p>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- ML PIPELINE                              -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="ml">
+          <h2>🤖 ML Pipeline</h2>
+          <p>The machine learning pipeline was written in Python and run offline. The results were imported back into the database via the Geologist edit flow.</p>
+
+          <h3>Pipeline Steps</h3>
+<pre><code># 1. Load pillar data from DB (or CSV export)
+df = pd.read_csv('pillars_export.csv')
+
+# 2. Select 13 numerical features
+features = ['pillar_width','pillar_length','pillar_height','pillar_depth',
+            'bord_width','ucs','fos','rock_mass_strength','extraction_ratio',
+            'pillar_strength','average_pillar_stress','specific_gravity','mass_density']
+X = df[features].dropna()
+
+# 3. Standardize
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# 4. Determine k with elbow + silhouette
+# → k=3 selected
+
+# 5. K-Means
+kmeans = KMeans(n_clusters=3, random_state=42)
+labels = kmeans.fit_predict(X_scaled)
+
+# 6. PCA for visualization
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X_scaled)
+
+# 7. Map clusters to condition classes
+# Cluster 1 → Good  (high FOS, low stress)
+# Cluster 0 → Fair  (moderate FOS, moderate stress)
+# Cluster 2 → Poor  (extremely high stress, near-zero FOS)
+condition_map = {1:'Good', 0:'Fair', 2:'Poor'}
+df['condition_class'] = df['cluster_label'].map(condition_map)
+
+# 8. Save models
+import joblib
+joblib.dump(kmeans, 'pillar_kmeans_model.pkl')
+joblib.dump(pca,    'pillar_pca.pkl')
+joblib.dump(scaler, 'pillar_scaler.pkl')
+
+# 9. Export results
+df.to_csv('pillar_classification_results.csv', index=False)</code></pre>
+
+          <h3>Model Performance</h3>
+          <table class="tech-table">
+            <thead><tr><th>Metric</th><th>K-Means</th><th>Hierarchical (Ward)</th><th>Winner</th></tr></thead>
+            <tbody>
+              <tr><td>Silhouette Score ↑</td><td><strong>0.4714</strong></td><td>0.4175</td><td>K-Means</td></tr>
+              <tr><td>Davies-Bouldin ↓</td><td><strong>0.84</strong></td><td>0.9826</td><td>K-Means</td></tr>
+              <tr><td>Calinski-Harabasz ↑</td><td><strong>77.09</strong></td><td>68.73</td><td>K-Means</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Cluster Profiles</h3>
+          <table class="tech-table">
+            <thead><tr><th>Cluster</th><th>Condition</th><th>Count</th><th>Avg FOS</th><th>Avg Stress (MPa)</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong style="color:#4ade80;">Good</strong></td><td>39</td><td>7.11</td><td>14.81</td></tr>
+              <tr><td>0</td><td><strong style="color:#fb923c;">Fair</strong></td><td>135</td><td>3.42</td><td>23.59</td></tr>
+              <tr><td>2</td><td><strong style="color:#f87171;">Poor</strong></td><td>22</td><td>0.0006</td><td>143,000+</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Writing Results Back to DB</h3>
+<pre><code>-- Run after exporting pillar_classification_results.csv
+-- For each row in the CSV:
+UPDATE pillar
+SET cluster_label = $1,
+    condition_class = $2,
+    updated_at = NOW()
+WHERE pillar_id = $3;</code></pre>
+          <div class="note"><p>The Geologist role can also set these values one-by-one via the Edit modal on the Dashboard without needing direct DB access.</p></div>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- SETUP & DEPLOYMENT                       -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="setup">
+          <h2>🚀 Setup &amp; Deployment</h2>
+
+          <h3>Prerequisites</h3>
+          <ul>
+            <li>Node.js v18+</li>
+            <li>PostgreSQL v13+ with PostGIS extension</li>
+            <li>Python 3.8+ (only needed to re-run ML analysis)</li>
+          </ul>
+
+          <h3>First-Time Setup</h3>
+<pre><code># 1. Install backend dependencies
+cd backend
+npm install
+
+# 2. Create the database
+psql -U postgres -c "CREATE DATABASE staline_final_db;"
+psql -U postgres -d staline_final_db -c "CREATE EXTENSION IF NOT EXISTS postgis;"
+
+# 3. Run CREATE TABLE / VIEW SQL (your schema file)
+
+# 4. Configure environment
+# Edit backend/.env:
+#   DB_HOST=localhost
+#   DB_PORT=5432
+#   DB_NAME=staline_final_db
+#   DB_USER=postgres
+#   DB_PASSWORD=yourpassword
+#   JWT_SECRET=change_this_to_a_long_random_string
+#   PORT=3000
+
+# 5. Populate sections
+node populate_sections.js
+
+# 6. Migrate data from legacy DB
+node import.js
+
+# 7. Start the server
+node server.js
+# or with hot-reload:
+npm start
+
+# 8. Open the frontend
+# Open frontend/pages/landing.html in Chrome or Edge</code></pre>
+
+          <h3>Running in Production</h3>
+          <div class="warn"><p>Before going live: (1) change <span class="inline-code">JWT_SECRET</span> to a long random string, (2) restrict CORS to your domain, (3) serve over HTTPS, (4) set <span class="inline-code">is_active=false</span> for any test accounts.</p></div>
+<pre><code># Use a process manager to keep the server alive
+npm install -g pm2
+pm2 start server.js --name mimosa-api
+pm2 save</code></pre>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- UTILITY SCRIPTS                          -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="scripts">
+          <h2>🔧 Utility Scripts</h2>
+          <p>All run from <span class="file-chip">backend/</span> with <span class="inline-code">node &lt;script&gt;.js</span></p>
+          <table class="tech-table">
+            <thead><tr><th>Script</th><th>What it does</th><th>When to use</th></tr></thead>
+            <tbody>
+              <tr><td><span class="file-chip">check_db.js</span></td><td>Lists all tables and views in <span class="inline-code">staline_final_db</span></td><td>After setup to verify schema</td></tr>
+              <tr><td><span class="file-chip">check_schema.js</span></td><td>Prints the SQL definition of <span class="inline-code">v_pillar_full</span></td><td>Debugging view queries</td></tr>
+              <tr><td><span class="file-chip">check_schema2.js</span></td><td>Column types, nullable flags, and northing range</td><td>Schema audit after migration</td></tr>
+              <tr><td><span class="file-chip">check_constraint.js</span></td><td>Prints the <span class="inline-code">condition_class</span> CHECK constraint</td><td>Confirm allowed values</td></tr>
+              <tr><td><span class="file-chip">check_stratum.js</span></td><td>Inspects section table constraints</td><td>Debug section assignments</td></tr>
+              <tr><td><span class="file-chip">check_users.js</span></td><td>Lists all users with role, is_active, last_login</td><td>Admin user audit</td></tr>
+              <tr><td><span class="file-chip">populate_sections.js</span></td><td>Inserts North 5 / South 5 and assigns pillars by northing</td><td>Run once after DB creation</td></tr>
+              <tr><td><span class="file-chip">reset_passwords.js</span></td><td>Resets a user's password hash</td><td>Account recovery</td></tr>
+              <tr><td><span class="file-chip">test_bcrypt.js</span></td><td>Verifies bcrypt hash/compare works correctly</td><td>Diagnose auth failures</td></tr>
+              <tr><td><span class="file-chip">import.js</span></td><td>Full one-time migration from legacy DB</td><td>Initial data load only</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- SECURITY NOTES                           -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="security">
+          <h2>🔒 Security Notes</h2>
+
+          <h3>Current Protections</h3>
+          <ul>
+            <li>Passwords hashed with bcrypt (10 salt rounds) — never stored in plaintext</li>
+            <li>JWT tokens expire after 8 hours — limits session hijacking window</li>
+            <li>Column-level RBAC enforced server-side — UI restrictions cannot be bypassed</li>
+            <li>Parameterized SQL queries throughout — SQL injection prevented</li>
+            <li>Column names in dynamic UPDATE are filtered through an allowlist — prevents injection via column names</li>
+            <li><span class="inline-code">is_active</span> flag — accounts can be disabled without deletion</li>
+          </ul>
+
+          <h3>Production Hardening (Not Yet Implemented)</h3>
+          <table class="tech-table">
+            <thead><tr><th>Issue</th><th>Risk</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>CORS open to all origins</td><td>Any website can make requests to the API</td><td>Set <span class="inline-code">origin: 'https://your-domain.com'</span> in cors()</td></tr>
+              <tr><td>JWT in localStorage</td><td>Accessible to JS — XSS can steal tokens</td><td>Move to HttpOnly cookie with Secure + SameSite=Strict</td></tr>
+              <tr><td>No rate limiting</td><td>Brute-force login attacks</td><td>Add express-rate-limit to /api/auth routes</td></tr>
+              <tr><td>No HTTPS</td><td>Credentials transmitted in plaintext</td><td>Reverse proxy with nginx + Let's Encrypt</td></tr>
+              <tr><td>No audit log</td><td>Cannot trace who changed what value</td><td>Add a pillar_audit table triggered on UPDATE</td></tr>
+              <tr><td>JWT secret in .env</td><td>Leaked .env exposes all sessions</td><td>Use a secrets manager (Vault, AWS Secrets Manager)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- EXTENDING THE SYSTEM                     -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-block" id="extend">
+          <h2>📐 Extending the System</h2>
+
+          <h3>Adding a New API Endpoint</h3>
+          <div class="step-like">
+            <p>1. Add a function to <span class="file-chip">dataController.js</span></p>
+            <p>2. Register the route in <span class="file-chip">routes/data.js</span> with the appropriate middleware:</p>
+          </div>
+<pre><code>// routes/data.js
+const { verifyToken, allowRoles } = require('../middleware/authMiddleware');
+const { myNewHandler }            = require('../controllers/dataController');
+
+router.get('/my-endpoint', verifyToken, allowRoles('admin'), myNewHandler);</code></pre>
+
+          <h3>Adding a New Column to pillar</h3>
+          <ol>
+            <li>Run <span class="inline-code">ALTER TABLE pillar ADD COLUMN new_col NUMERIC;</span></li>
+            <li>Add <span class="inline-code">'new_col'</span> to the appropriate role array in <span class="inline-code">ALLOWED_COLS</span> in <span class="file-chip">dataController.js</span></li>
+            <li>Add <span class="inline-code">'new_col'</span> to the matching role array in the frontend <span class="inline-code">EDITABLE</span> map in <span class="file-chip">dashboard.html</span></li>
+            <li>Recreate <span class="inline-code">v_pillar_full</span> if the new column should be visible there</li>
+          </ol>
+
+          <h3>Adding a New User Role</h3>
+          <ol>
+            <li>Update the CHECK constraint: <span class="inline-code">ALTER TABLE app_user DROP CONSTRAINT ...; ALTER TABLE app_user ADD CHECK (role IN (...,'new_role'));</span></li>
+            <li>Add the new role's column list to <span class="inline-code">ALLOWED_COLS</span> in <span class="file-chip">dataController.js</span></li>
+            <li>Add to the frontend <span class="inline-code">EDITABLE</span> map and <span class="inline-code">ROLE_COLORS</span> map</li>
+            <li>Add a card to <span class="file-chip">landing.html</span></li>
+          </ol>
+
+          <h3>Activating the PDF Report Endpoint</h3>
+          <p><span class="inline-code">pdfkit</span> is already installed. To add a PDF download of pillar data:</p>
+<pre><code>// Add to routes/data.js
+router.get('/pillars/pdf', verifyToken, async (req, res) => {
+  const PDFDocument = require('pdfkit');
+  const doc = new PDFDocument();
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', 'attachment; filename=pillars.pdf');
+  doc.pipe(res);
+  doc.fontSize(18).text('Mimosa Mining — Pillar Report');
+  // ... add table rows from db.query(...)
+  doc.end();
+});</code></pre>
+
+          <div class="note"><p>The User Manual and Technical Manual pages use the browser's built-in <span class="inline-code">window.print()</span> with <span class="inline-code">@media print</span> CSS for PDF export — no server involvement needed for documentation pages.</p></div>
+        </div>
+
+        <!-- Footer -->
+        <div style="border-top:1px solid #1e3a2a;padding-top:20px;margin-top:40px;">
+          <p style="color:#334155;font-size:11px;text-align:center;">Mimosa Mining Geospatial Database · Technical Manual · v1.0 · 2026 · For developer and administrator use only</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sections = ['arch','stack','folder','schema','migrations','views',
+                      'server','auth','rbac','api','pages','canvas','tables',
+                      'geospatial','ml','setup','scripts','security','extend'];
+    const navItems = document.querySelectorAll('.nav-item');
+
+    function navTo(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior:'smooth' });
+      navItems.forEach(n => n.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+
+    document.getElementById('mainContent').addEventListener('scroll', () => {
+      const top = document.getElementById('mainContent').scrollTop;
+      let current = sections[0];
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop - 120 <= top) current = id;
+      });
+      navItems.forEach((n, i) => n.classList.toggle('active', sections[i] === current));
+    });
+
+    function downloadPDF() {
+      document.getElementById('printTitle').style.display = 'block';
+      window.print();
+      setTimeout(() => { document.getElementById('printTitle').style.display = 'none'; }, 1000);
+    }
+  </script>
+</body>
+</html>

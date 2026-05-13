@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Manual — Mimosa Mining</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ── Sidebar nav active state ── */
+    .nav-item { cursor:pointer; padding:8px 14px; border-radius:6px; font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:8px; transition:background 0.15s; }
+    .nav-item:hover { background:#334155; color:#e2e8f0; }
+    .nav-item.active { background:#1d4ed8; color:white; font-weight:600; }
+
+    /* ── Scrollspy sections ── */
+    .section-block { margin-bottom:48px; scroll-margin-top:80px; }
+
+    /* ── Content typography ── */
+    .content-area h2 { color:#eab308; font-size:20px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid #334155; }
+    .content-area h3 { color:#93c5fd; font-size:14px; font-weight:700; margin:20px 0 8px; text-transform:uppercase; letter-spacing:.05em; }
+    .content-area p  { color:#cbd5e1; font-size:13px; line-height:1.75; margin:0 0 10px; }
+    .content-area ul { color:#cbd5e1; font-size:13px; line-height:1.9; margin:0 0 10px; padding-left:20px; }
+    .content-area li { margin-bottom:2px; }
+    .content-area strong { color:#f1f5f9; }
+
+    /* ── Role badges ── */
+    .badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:10px; font-weight:700; text-transform:uppercase; margin-right:4px; }
+    .badge-surveyor { background:#0369a1; color:#e0f2fe; }
+    .badge-geologist { background:#15803d; color:#dcfce7; }
+    .badge-miner { background:#92400e; color:#fef3c7; }
+    .badge-admin { background:#7c3aed; color:#ede9fe; }
+
+    /* ── Step callout ── */
+    .step { display:flex; gap:12px; margin-bottom:10px; align-items:flex-start; }
+    .step-num { background:#1d4ed8; color:white; font-weight:700; font-size:11px; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+    .step-text { color:#cbd5e1; font-size:13px; line-height:1.65; }
+
+    /* ── Info / tip box ── */
+    .tip { background:#1e3a5f; border-left:3px solid #3b82f6; border-radius:0 8px 8px 0; padding:10px 14px; margin:10px 0; }
+    .tip p { margin:0; color:#93c5fd; font-size:12px; line-height:1.65; }
+    .warn { background:#431407; border-left:3px solid #f97316; border-radius:0 8px 8px 0; padding:10px 14px; margin:10px 0; }
+    .warn p { margin:0; color:#fed7aa; font-size:12px; line-height:1.65; }
+
+    /* ── Table ── */
+    .manual-table { width:100%; border-collapse:collapse; font-size:12px; margin:10px 0 16px; }
+    .manual-table th { background:#1e3a5f; color:#93c5fd; padding:8px 12px; text-align:left; font-weight:600; border-bottom:1px solid #334155; }
+    .manual-table td { color:#cbd5e1; padding:7px 12px; border-bottom:1px solid #1e293b; vertical-align:top; }
+    .manual-table tr:hover td { background:#1e293b; }
+
+    /* ── Print / PDF styles ── */
+    @media print {
+      body { background:white !important; color:black !important; font-family: Arial, sans-serif; }
+      #sidebar { display:none !important; }
+      #topbar { display:none !important; }
+      #mainContent { margin:0 !important; padding:20px !important; }
+      .content-area h2 { color:#1e3a5f !important; border-bottom:2px solid #1e3a5f !important; font-size:16px; page-break-after:avoid; }
+      .content-area h3 { color:#1e40af !important; font-size:12px; }
+      .content-area p, .content-area ul, .step-text { color:black !important; font-size:11px; }
+      .section-block { page-break-inside:avoid; margin-bottom:24px; }
+      .tip { background:#eff6ff !important; border-left:3px solid #3b82f6 !important; }
+      .tip p { color:#1e40af !important; }
+      .warn { background:#fff7ed !important; border-left:3px solid #f97316 !important; }
+      .warn p { color:#7c2d12 !important; }
+      .manual-table th { background:#dbeafe !important; color:#1e3a5f !important; }
+      .manual-table td { color:black !important; }
+      .badge { border:1px solid #999 !important; color:black !important; background:#f1f5f9 !important; }
+      .step-num { background:#1d4ed8 !important; color:white !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      #printTitle { display:block !important; }
+    }
+    #printTitle { display:none; font-size:22px; font-weight:bold; color:#1e3a5f; margin-bottom:4px; }
+  </style>
+</head>
+<body style="margin:0;padding:0;display:flex;flex-direction:column;height:100vh;overflow:hidden;background:#0f172a;font-family:sans-serif;">
+
+  <!-- Top Bar -->
+  <div id="topbar" style="background:#1e293b;border-bottom:1px solid #334155;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:52px;flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <h1 style="color:#eab308;font-weight:bold;font-size:16px;margin:0;">⛏ MIMOSA MINING</h1>
+      <span style="color:#334155;">|</span>
+      <span style="color:#94a3b8;font-size:13px;">User Manual</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a href="dashboard.html" style="background:#334155;color:#cbd5e1;padding:5px 14px;border-radius:6px;font-size:12px;text-decoration:none;">← Back to Dashboard</a>
+      <button onclick="downloadPDF()" style="background:#eab308;color:#0f172a;padding:5px 16px;border-radius:6px;border:none;font-size:12px;font-weight:bold;cursor:pointer;">⬇ Download PDF</button>
+    </div>
+  </div>
+
+  <!-- Body: Sidebar + Content -->
+  <div style="flex:1;display:flex;overflow:hidden;">
+
+    <!-- Sidebar Navigation -->
+    <div id="sidebar" style="width:220px;background:#1e293b;border-right:1px solid #334155;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;">
+      <div style="padding:14px 12px 8px;">
+        <p style="color:#475569;font-size:10px;text-transform:uppercase;font-weight:700;margin:0 0 8px;padding:0 6px;">Contents</p>
+
+        <div class="nav-item active" onclick="scrollTo('intro')">📖 Introduction</div>
+        <div class="nav-item" onclick="scrollTo('roles')">👥 User Roles</div>
+        <div class="nav-item" onclick="scrollTo('getting-started')">🚀 Getting Started</div>
+        <div class="nav-item" onclick="scrollTo('landing')">🏠 Landing Page</div>
+        <div class="nav-item" onclick="scrollTo('register')">📝 Registering</div>
+        <div class="nav-item" onclick="scrollTo('login')">🔐 Logging In</div>
+        <div class="nav-item" onclick="scrollTo('dashboard')">📊 Dashboard</div>
+        <div class="nav-item" onclick="scrollTo('map')">🗺️ Pillar Map</div>
+        <div class="nav-item" onclick="scrollTo('editing')">✏️ Editing Data</div>
+        <div class="nav-item" onclick="scrollTo('analysis')">🔬 Analysis Mode</div>
+        <div class="nav-item" onclick="scrollTo('export')">📥 Exporting Data</div>
+        <div class="nav-item" onclick="scrollTo('surveyor')">📐 Surveyor Guide</div>
+        <div class="nav-item" onclick="scrollTo('geologist')">🪨 Geologist Guide</div>
+        <div class="nav-item" onclick="scrollTo('miner')">⛏ Miner Guide</div>
+        <div class="nav-item" onclick="scrollTo('admin')">🛡️ Admin Guide</div>
+        <div class="nav-item" onclick="scrollTo('faq')">❓ FAQ</div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" style="flex:1;overflow-y:auto;padding:32px 40px;">
+      <div class="content-area">
+
+        <!-- Print-only title -->
+        <div id="printTitle">
+          <div>⛏ MIMOSA MINING — User Manual</div>
+          <div style="font-size:13px;color:#555;font-weight:normal;margin-bottom:24px;">Geospatial Database System · Pillar Reclamation Survey</div>
+        </div>
+
+        <!-- ─── INTRODUCTION ─── -->
+        <div class="section-block" id="intro">
+          <h2>📖 Introduction</h2>
+          <p>Welcome to the <strong>Mimosa Mining Geospatial Database System</strong> — a web-based platform for managing, visualizing, and analysing underground mine pillar data at the Zvishavane operations.</p>
+          <p>This system brings together survey measurements, geological classifications, geotechnical calculations, and spatial map visualization into one unified interface. Each user role sees only the data and editing tools relevant to their job function.</p>
+          <div class="tip"><p><strong>Tip:</strong> You do not need to install any software. The system runs entirely in your web browser. Use a modern browser such as Google Chrome or Microsoft Edge for the best experience.</p></div>
+        </div>
+
+        <!-- ─── USER ROLES ─── -->
+        <div class="section-block" id="roles">
+          <h2>👥 User Roles</h2>
+          <p>Every account in the system is assigned one of four roles. Your role controls which fields you can view and edit.</p>
+          <table class="manual-table">
+            <thead>
+              <tr><th>Role</th><th>Responsibility</th><th>What You Can Edit</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-surveyor">Surveyor</span></td>
+                <td>Spatial measurements and pillar dimensions</td>
+                <td>Easting, Northing, Elevation, Pillar Width, Length, Height, Depth, Bord Width</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-geologist">Geologist</span></td>
+                <td>Rock classification and borehole correlation</td>
+                <td>Lithology, Borehole ID, Rock Mass Strength, Specific Gravity, Mass Density, Pillar Strength, Average Pillar Stress, Cluster Label, Condition Class</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-miner">Miner</span></td>
+                <td>Extraction planning and safety factors</td>
+                <td>UCS, Factor of Safety (FOS), Extraction Ratio</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-admin">Admin</span></td>
+                <td>Full system management</td>
+                <td>All editable fields across all roles; user management</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="warn"><p><strong>Important:</strong> Role restrictions are enforced on the server. Even if you modify the browser, you cannot save data outside your role's allowed fields.</p></div>
+        </div>
+
+        <!-- ─── GETTING STARTED ─── -->
+        <div class="section-block" id="getting-started">
+          <h2>🚀 Getting Started</h2>
+          <p>Follow these steps to access the system for the first time:</p>
+          <div class="step"><div class="step-num">1</div><div class="step-text">Open the application by navigating to the <strong>landing.html</strong> page in your browser (or the URL provided by your administrator).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Select your <strong>role</strong> from the three cards on the landing page.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">If you do not have an account, click <strong>"Create Account"</strong> on the login page to register.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Log in with your email and password. You will be redirected to the <strong>Dashboard</strong>.</div></div>
+          <div class="tip"><p><strong>Session Duration:</strong> Your login session lasts <strong>8 hours</strong>. After that you will be automatically logged out and must log in again.</p></div>
+        </div>
+
+        <!-- ─── LANDING PAGE ─── -->
+        <div class="section-block" id="landing">
+          <h2>🏠 Landing Page</h2>
+          <p>The landing page is the entry point of the application. It displays three role selection cards:</p>
+          <ul>
+            <li><strong>Surveyor (📐)</strong> — for field measurement personnel</li>
+            <li><strong>Geologist (🪨)</strong> — for geological and rock classification work</li>
+            <li><strong>Miner (⛏)</strong> — for extraction planning and safety factor review</li>
+          </ul>
+          <p>Click the card that matches your role. Your selection is remembered and pre-filled on the login screen. If you select the wrong role, go back to the landing page and select again.</p>
+          <div class="tip"><p><strong>Admin users:</strong> Select any card on the landing page. You will be prompted for your credentials on the login page regardless of which card you chose. Your admin role is stored in the database and takes precedence.</p></div>
+        </div>
+
+        <!-- ─── REGISTER ─── -->
+        <div class="section-block" id="register">
+          <h2>📝 Registering a New Account</h2>
+          <p>New users must register before they can log in. Registration is available from the login page via the <strong>"Create Account"</strong> link.</p>
+          <h3>Registration Form Fields</h3>
+          <table class="manual-table">
+            <thead><tr><th>Field</th><th>Requirement</th></tr></thead>
+            <tbody>
+              <tr><td>Full Name</td><td>Your full display name — shown in the navigation bar</td></tr>
+              <tr><td>Username</td><td>Unique short username (letters, numbers, underscores)</td></tr>
+              <tr><td>Email Address</td><td>A valid email address — used for login</td></tr>
+              <tr><td>Password</td><td>Minimum 6 characters</td></tr>
+              <tr><td>Confirm Password</td><td>Must exactly match the password field</td></tr>
+            </tbody>
+          </table>
+          <p>Your <strong>role</strong> is automatically set from your landing page selection. On success, you will be redirected to the login page after 2 seconds.</p>
+          <div class="warn"><p><strong>Note:</strong> Each email address and username can only be registered once. If you receive a "duplicate" error, your account may already exist — try logging in instead.</p></div>
+        </div>
+
+        <!-- ─── LOGIN ─── -->
+        <div class="section-block" id="login">
+          <h2>🔐 Logging In</h2>
+          <div class="step"><div class="step-num">1</div><div class="step-text">Enter your registered <strong>email address</strong>.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Enter your <strong>password</strong>.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Click <strong>"Login"</strong>. If credentials are correct you will be taken to the Dashboard.</div></div>
+          <h3>Common Login Errors</h3>
+          <table class="manual-table">
+            <thead><tr><th>Error Message</th><th>Cause &amp; Solution</th></tr></thead>
+            <tbody>
+              <tr><td>User not found</td><td>Email not registered. Check spelling or register a new account.</td></tr>
+              <tr><td>Incorrect password</td><td>Wrong password. Try again carefully. Contact admin to reset.</td></tr>
+              <tr><td>Role mismatch</td><td>Your account role differs from the role selected on landing. Go back and select the correct role.</td></tr>
+              <tr><td>Account inactive</td><td>Your account has been disabled. Contact the system administrator.</td></tr>
+            </tbody>
+          </table>
+          <p>To <strong>log out</strong>, click the red <strong>"Logout"</strong> button in the top-right corner of any page. Your session data is cleared immediately.</p>
+        </div>
+
+        <!-- ─── DASHBOARD ─── -->
+        <div class="section-block" id="dashboard">
+          <h2>📊 Dashboard</h2>
+          <p>The Dashboard is the main workspace. It is divided into two equal panels:</p>
+          <ul>
+            <li><strong>Left Panel (50%) — Interactive Pillar Map:</strong> A canvas-rendered map showing all pillars as polygons over the mine boundary.</li>
+            <li><strong>Right Panel (50%) — Data Tables:</strong> Tabbed tables for Pillars, Sections, and Boreholes with search, edit, and export features.</li>
+          </ul>
+
+          <h3>Navigation Bar</h3>
+          <p>The top bar shows your <strong>name</strong>, your <strong>role badge</strong>, and the following buttons:</p>
+          <ul>
+            <li><strong>User Manual</strong> — opens this document</li>
+            <li><strong>Logout</strong> — ends your session</li>
+          </ul>
+
+          <h3>Left Panel — Pillar Map Controls</h3>
+          <table class="manual-table">
+            <thead><tr><th>Control</th><th>Function</th></tr></thead>
+            <tbody>
+              <tr><td>Search Pillar box</td><td>Type a Pillar ID to centre and highlight it on the map</td></tr>
+              <tr><td>🔬 Analyse button</td><td>Colour pillars by condition: Green = Good, Orange = Fair, Red = Poor</td></tr>
+              <tr><td>+ / − buttons</td><td>Zoom in and out</td></tr>
+              <tr><td>Reset button</td><td>Return to the default zoom and position</td></tr>
+              <tr><td>Mouse wheel</td><td>Zoom in/out at the cursor position</td></tr>
+              <tr><td>Click and drag</td><td>Pan (move) the map</td></tr>
+              <tr><td>Click a pillar</td><td>Select it — the matching row highlights in the table</td></tr>
+              <tr><td>Ctrl + click</td><td>Add to selection (multi-select)</td></tr>
+              <tr><td>Hover over pillar</td><td>Shows a tooltip with the Pillar ID and area</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Right Panel — Data Tables</h3>
+          <p>Three tabs are available: <strong>Pillars</strong>, <strong>Sections</strong>, and <strong>Boreholes</strong>.</p>
+          <p>The <strong>Pillars</strong> tab is the primary working area. Use the search bar above the table to filter rows by any value. Click any row to highlight the corresponding pillar on the map.</p>
+        </div>
+
+        <!-- ─── MAP ─── -->
+        <div class="section-block" id="map">
+          <h2>🗺️ Pillar Map Page</h2>
+          <p>The <strong>map.html</strong> page provides a standalone, full-screen map view. It has a narrow sidebar on the left and a large canvas on the right.</p>
+          <h3>Sidebar Features</h3>
+          <ul>
+            <li><strong>User info</strong> — your name and role badge at the top</li>
+            <li><strong>Search box</strong> — find a pillar by ID</li>
+            <li><strong>Total Pillars counter</strong> — shows how many pillars are loaded</li>
+            <li><strong>Selected Pillar info box</strong> — click any pillar to see its full details here</li>
+            <li><strong>Analyse Conditions</strong> — same colour-coding as the dashboard</li>
+            <li><strong>Reset View</strong> — restores default zoom and pan</li>
+            <li><strong>Logout</strong> — ends your session</li>
+          </ul>
+          <div class="tip"><p><strong>Tip:</strong> The map page is ideal for field review sessions where you want more map space without the data tables.</p></div>
+        </div>
+
+        <!-- ─── EDITING ─── -->
+        <div class="section-block" id="editing">
+          <h2>✏️ Editing Pillar Data</h2>
+          <p>Pillar records can be edited directly from the <strong>Pillars</strong> table on the Dashboard.</p>
+          <div class="step"><div class="step-num">1</div><div class="step-text">Locate the pillar you want to edit using the <strong>search bar</strong> or by clicking it on the <strong>map</strong>.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Click the <strong>"Edit"</strong> button on the right side of that row.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">An <strong>Edit Modal</strong> opens showing only the fields your role is permitted to change. Fields are pre-filled with the current values.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Change the values you need to update and click <strong>"Save Changes"</strong>.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text">A <strong>green success notification</strong> will appear at the top of the screen. The table refreshes automatically with the new values.</div></div>
+          <div class="warn"><p><strong>Important:</strong> The following fields are read-only and cannot be changed by any user: Pillar ID, Area, Geometry, Created At, Updated At. The system records who made the last change and when automatically.</p></div>
+          <h3>Saving Errors</h3>
+          <table class="manual-table">
+            <thead><tr><th>Error</th><th>Cause</th></tr></thead>
+            <tbody>
+              <tr><td>Red notification banner</td><td>The server rejected the update — check that all values are valid numbers where required</td></tr>
+              <tr><td>Session expired</td><td>Your 8-hour login has expired. Log in again and redo the edit.</td></tr>
+              <tr><td>No editable fields</td><td>None of the fields you changed are within your role's permissions</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ─── ANALYSIS ─── -->
+        <div class="section-block" id="analysis">
+          <h2>🔬 Analysis Mode</h2>
+          <p>The <strong>Analyse</strong> button (available in both the Dashboard and the Map page) colours every pillar according to its assigned condition class:</p>
+          <table class="manual-table">
+            <thead><tr><th>Colour</th><th>Condition</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td style="color:#22c55e;">■ Green</td><td>Good</td><td>Pillar is structurally sound. High Factor of Safety, low stress.</td></tr>
+              <tr><td style="color:#f97316;">■ Orange</td><td>Fair</td><td>Pillar requires monitoring. Moderate stress and safety factors.</td></tr>
+              <tr><td style="color:#ef4444;">■ Red</td><td>Poor</td><td>Pillar is at risk. Very high stress or negligible Factor of Safety.</td></tr>
+            </tbody>
+          </table>
+          <p>The button label updates to show the count of each class, for example: <strong>✅ 39 Good | ⚠ 135 Fair | ❌ 22 Poor</strong>.</p>
+          <div class="tip"><p><strong>Note:</strong> Condition classes are assigned by Geologists via the Edit modal. Pillars with no condition class assigned will appear in the default grey colour even in analysis mode.</p></div>
+          <p>To exit analysis mode and return to the default grey colouring, click <strong>Reset View</strong>.</p>
+        </div>
+
+        <!-- ─── EXPORT ─── -->
+        <div class="section-block" id="export">
+          <h2>📥 Exporting Data</h2>
+          <h3>Export as CSV</h3>
+          <p>The <strong>Pillars</strong> table on the Dashboard has an <strong>"Export CSV"</strong> button. Clicking it downloads the currently displayed table (including any active search filters) as a <strong>.csv</strong> file that can be opened in Excel or any spreadsheet application.</p>
+          <div class="step"><div class="step-num">1</div><div class="step-text">Optionally filter the table using the search bar to export only specific pillars.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Click <strong>"Export CSV"</strong>. Your browser will download the file automatically.</div></div>
+          <div class="tip"><p><strong>Tip:</strong> The exported CSV contains only the visible (non-hidden) columns. Internal system columns such as geometry and timestamps are excluded.</p></div>
+
+          <h3>Export / Download this Manual as PDF</h3>
+          <p>Click the <strong>"⬇ Download PDF"</strong> button in the top-right corner of this page. Your browser's print dialog will open. Choose <strong>"Save as PDF"</strong> as the destination to save this manual to your computer.</p>
+        </div>
+
+        <!-- ─── SURVEYOR ─── -->
+        <div class="section-block" id="surveyor">
+          <h2>📐 Surveyor Guide</h2>
+          <span class="badge badge-surveyor">Surveyor</span>
+          <p style="margin-top:10px;">As a Surveyor, your responsibility is to maintain accurate spatial and dimensional measurements for each pillar.</p>
+          <h3>Your Editable Fields</h3>
+          <table class="manual-table">
+            <thead><tr><th>Field</th><th>Description</th><th>Units</th></tr></thead>
+            <tbody>
+              <tr><td>Easting</td><td>X-coordinate of the pillar centroid in the mine grid</td><td>metres</td></tr>
+              <tr><td>Northing</td><td>Y-coordinate of the pillar centroid in the mine grid</td><td>metres</td></tr>
+              <tr><td>Elevation</td><td>Height above datum at the pillar location</td><td>metres</td></tr>
+              <tr><td>Pillar Width</td><td>Width of the pillar measured in the field</td><td>metres</td></tr>
+              <tr><td>Pillar Length</td><td>Length of the pillar measured in the field</td><td>metres</td></tr>
+              <tr><td>Pillar Height</td><td>Vertical height of the pillar</td><td>metres</td></tr>
+              <tr><td>Pillar Depth</td><td>Depth below surface</td><td>metres</td></tr>
+              <tr><td>Bord Width</td><td>Width of the bord (gap between adjacent pillars)</td><td>metres</td></tr>
+            </tbody>
+          </table>
+          <h3>Typical Workflow</h3>
+          <div class="step"><div class="step-num">1</div><div class="step-text">After a field survey, log in and navigate to the Dashboard.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Find the pillars you surveyed using the map search or table search.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Click Edit on each pillar and enter the updated measurements.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Save and export a CSV for your records.</div></div>
+        </div>
+
+        <!-- ─── GEOLOGIST ─── -->
+        <div class="section-block" id="geologist">
+          <h2>🪨 Geologist Guide</h2>
+          <span class="badge badge-geologist">Geologist</span>
+          <p style="margin-top:10px;">As a Geologist, you classify pillars by rock type and geotechnical properties, and assign condition classes based on the ML clustering results.</p>
+          <h3>Your Editable Fields</h3>
+          <table class="manual-table">
+            <thead><tr><th>Field</th><th>Description</th><th>Units</th></tr></thead>
+            <tbody>
+              <tr><td>Lithology</td><td>Rock type / description at pillar location</td><td>text</td></tr>
+              <tr><td>Borehole ID</td><td>ID of the nearest borehole for geological correlation</td><td>integer</td></tr>
+              <tr><td>Rock Mass Strength</td><td>RMS derived from borehole core or field assessment</td><td>MPa</td></tr>
+              <tr><td>Specific Gravity</td><td>Rock density ratio relative to water</td><td>dimensionless</td></tr>
+              <tr><td>Mass Density</td><td>Bulk rock density</td><td>t/m³</td></tr>
+              <tr><td>Pillar Strength</td><td>Calculated strength of the pillar</td><td>MPa</td></tr>
+              <tr><td>Average Pillar Stress</td><td>In-situ stress acting on the pillar</td><td>MPa</td></tr>
+              <tr><td>Cluster Label</td><td>ML cluster assignment from K-Means analysis (0, 1, or 2)</td><td>integer</td></tr>
+              <tr><td>Condition Class</td><td>Final condition: Good, Fair, or Poor</td><td>Good / Fair / Poor</td></tr>
+            </tbody>
+          </table>
+          <h3>Assigning Condition Classes</h3>
+          <div class="step"><div class="step-num">1</div><div class="step-text">Review the ML results in <strong>pillar_classification_results.csv</strong> (provided separately).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">For each pillar in that file, note the <strong>condition_class</strong> value (Good / Fair / Poor).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Find the pillar on the Dashboard, open its Edit modal, and enter the <strong>Condition Class</strong> and <strong>Cluster Label</strong> values.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Once all pillars are classified, use the <strong>Analyse</strong> button to visualize the distribution on the map.</div></div>
+        </div>
+
+        <!-- ─── MINER ─── -->
+        <div class="section-block" id="miner">
+          <h2>⛏ Miner Guide</h2>
+          <span class="badge badge-miner">Miner</span>
+          <p style="margin-top:10px;">As a Miner, you manage the geotechnical safety calculations that determine whether a pillar is safe for reclamation.</p>
+          <h3>Your Editable Fields</h3>
+          <table class="manual-table">
+            <thead><tr><th>Field</th><th>Description</th><th>Units</th></tr></thead>
+            <tbody>
+              <tr><td>UCS</td><td>Uniaxial Compressive Strength of the intact rock</td><td>MPa</td></tr>
+              <tr><td>FOS</td><td>Factor of Safety — ratio of pillar strength to pillar stress. Values above 1.5 are generally acceptable.</td><td>dimensionless</td></tr>
+              <tr><td>Extraction Ratio</td><td>Proportion of ore extracted from the panel. Higher ratios increase pillar stress.</td><td>decimal (0–1) or %</td></tr>
+            </tbody>
+          </table>
+          <h3>Typical Workflow</h3>
+          <div class="step"><div class="step-num">1</div><div class="step-text">After stope measurements, log in and use the Analysis mode to identify Poor pillars (shown in red).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Update UCS, FOS, and Extraction Ratio for pillars in the active working area.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Export the filtered table to CSV for shift reports or planning meetings.</div></div>
+          <div class="warn"><p><strong>Safety Note:</strong> Pillars with Condition Class "Poor" (red on map) should not be reclaimed without a formal review by the Geologist and Mine Manager.</p></div>
+        </div>
+
+        <!-- ─── ADMIN ─── -->
+        <div class="section-block" id="admin">
+          <h2>🛡️ Admin Guide</h2>
+          <span class="badge badge-admin">Admin</span>
+          <p style="margin-top:10px;">Admin users have the highest level of access. In addition to editing all pillar fields, administrators manage user accounts and system health.</p>
+          <h3>Admin Capabilities</h3>
+          <ul>
+            <li>Edit <strong>all pillar fields</strong> — all columns from all roles are available in the edit modal</li>
+            <li>View and manage all users via <strong>check_users.js</strong> (run from the backend)</li>
+            <li>Reset user passwords via <strong>reset_passwords.js</strong> (run from the backend)</li>
+            <li>Verify database structure using the check scripts</li>
+          </ul>
+          <h3>Backend Utility Scripts</h3>
+          <p>These scripts are run from a terminal in the <strong>backend/</strong> folder with <code style="background:#1e293b;color:#93c5fd;padding:1px 6px;border-radius:4px;font-size:11px;">node scriptname.js</code>:</p>
+          <table class="manual-table">
+            <thead><tr><th>Script</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>check_users.js</td><td>List all registered users with roles and last login</td></tr>
+              <tr><td>reset_passwords.js</td><td>Reset a user's password</td></tr>
+              <tr><td>check_db.js</td><td>List all tables and views in the database</td></tr>
+              <tr><td>check_constraint.js</td><td>Verify the condition_class CHECK constraint</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ─── FAQ ─── -->
+        <div class="section-block" id="faq">
+          <h2>❓ Frequently Asked Questions</h2>
+
+          <h3>I can't see the Edit button on some rows. Why?</h3>
+          <p>All rows have an Edit button. If you cannot see it, scroll the table to the right — the button is in the last column. If clicking Edit shows an empty modal, your role has no editable fields configured for that table.</p>
+
+          <h3>The map shows pillars but some are grey even after Analyse. Why?</h3>
+          <p>Grey pillars have not yet been assigned a Condition Class. A Geologist needs to set the condition_class field (Good / Fair / Poor) for that pillar via the Edit modal.</p>
+
+          <h3>My edits are not saving. What should I do?</h3>
+          <p>Check the error notification at the top of the page. Common causes: your session has expired (log out and back in), the value you entered is an invalid type (e.g. text in a numeric field), or you are trying to edit a field outside your role's permissions.</p>
+
+          <h3>Can I use the system on my phone?</h3>
+          <p>The system is designed for desktop use. It may work on large tablets in landscape orientation, but mobile phones are not fully supported.</p>
+
+          <h3>How do I get a PDF of the pillar data?</h3>
+          <p>Use the <strong>"Export CSV"</strong> button on the Pillars table to download the data. Open it in Excel and print from there for a formatted report. A built-in PDF report feature is planned for a future release.</p>
+
+          <h3>How often is pillar data backed up?</h3>
+          <p>Database backups are managed by the system administrator. Contact your administrator for the backup schedule and recovery procedures.</p>
+
+          <h3>Who do I contact for support?</h3>
+          <p>Contact your system administrator or the database manager. For technical issues, refer them to the <strong>PROJECT_DOCUMENTATION.md</strong> file in the system folder.</p>
+        </div>
+
+        <!-- Footer -->
+        <div style="border-top:1px solid #334155;padding-top:20px;margin-top:40px;">
+          <p style="color:#475569;font-size:11px;text-align:center;">Mimosa Mining Geospatial Database · User Manual · Version 1.0 · 2026</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Sidebar nav click + smooth scroll ──
+    function scrollTo(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+
+    // ── Scrollspy: highlight nav item as user scrolls ──
+    const sections = ['intro','roles','getting-started','landing','register','login',
+                      'dashboard','map','editing','analysis','export',
+                      'surveyor','geologist','miner','admin','faq'];
+    const navItems = document.querySelectorAll('.nav-item');
+
+    document.getElementById('mainContent').addEventListener('scroll', () => {
+      const scrollTop = document.getElementById('mainContent').scrollTop;
+      let current = sections[0];
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop - 100 <= scrollTop) current = id;
+      });
+      navItems.forEach((nav, i) => {
+        nav.classList.toggle('active', sections[i] === current);
+      });
+    });
+
+    // ── PDF download via browser print ──
+    function downloadPDF() {
+      document.getElementById('printTitle').style.display = 'block';
+      window.print();
+      setTimeout(() => {
+        document.getElementById('printTitle').style.display = 'none';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
